@@ -1,0 +1,94 @@
+# Database Schema
+
+## `Users`
+| column name       | data type | details                   |
+|:------------------|:---------:|:--------------------------|
+| `id`              | integer   | not null, primary key     |
+| `first_name`      | string    | not null                  |
+| `location`        | string    | not null                  |
+| `email`           | string    | not null, indexed, unique |         
+| `password_digest` | string    | not null                  |
+| `phone`           | string    | not null                  |
+| `session_token`   | string    | not null, indexed, unique |
+| `created_at`      | datetime  | not null                  |
+| `updated_at`      | datetime  | not null                  |
+
+
++ index on `session_token, unique: true`
+  
+## `Restaurants`
+
+| Column Name  | Data Type | Details                        |
+|--------------|-----------|--------------------------------|
+| `id`         | integer   | not null, primary key          |
+| `name`       | string    | not null, indexed              |
+| `description`| string    | not null                       |
+| `created_at` | datetime  | not null                       |
+| `updated_at` | datetime  | not null                       |
+| `address`    | string    | not null                       |
+| `phone`      | string    | not null                       |
+
+
+
++ index on `user_id`
+
+
+## `Ratings`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `restaurant_id`      | integer   | not null, foreign key          |
+| `reviewer_id`        | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+
++ `reviewer_id` references `users`
++ index on `reviewer_id`
+
+
+## `Reviews`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `restaurant_id`      | integer   | not null, foreign key          |
+| `reviewer_id`        | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+| `body`               | text      |                                |
+
+
+
++ `reviewer_id` references `users`
++ index on `reviewer_id`
+  
+## `Categories`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `name`            | string    | not null                       |
+
+            
+## `Restaurant Tags`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `restaurant_id`   | integer   | not null                       |
+| `category_id`     | integer   | not null                       |
+
+
+## `Favorites`
+| column name       | data type | details                        |
+|:------------------|:---------:|:-------------------------------|
+| `id`              | integer   | not null, primary key          |
+| `restaurant_id`   | integer   | not null                       |
+| `user_id`         | integer   | not null                       |
+
+
+
+
+
++ `user_id` references `users`  
++ `restaurant_id` references `restaurants`
++ index on `[:restaurant_id, :user_id], unique: true`
++ index on `:user_id, unique: true`
+
