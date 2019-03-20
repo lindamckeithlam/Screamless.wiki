@@ -3,7 +3,7 @@
 Screamless, a Seamless clone, is a food-delivery service application that allows users to get delicious meals delivered straight to their door. 
 
 
-### 1. New account creation, login, and guest/demo login (03/28/2019, 2 days)
+### 1. New account creation (03/28/2019, 2 days)
   + Users can sign up, sign in, log out
   + Users can use a demo login to try the site
   + Users can't use certain features without logging in (ordering food, favoriting restaurants and save address)
