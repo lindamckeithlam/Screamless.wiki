@@ -29,8 +29,6 @@
 | `address`    | string    | not null                       |
 | `phone`      | string    | not null                       |
 
-
-
 + index on `user_id`
 
 
@@ -72,10 +70,6 @@
 | `restaurant_id`   | integer   | not null                       |
 | `user_id`         | integer   | not null                       |
 
-
-
-
-
 + `user_id` references `users`  
 + `restaurant_id` references `restaurants`
 + index on `[:restaurant_id, :user_id], unique: true`
@@ -98,3 +92,18 @@
 + `restaurant_id` references `restaurants`
 + index on `[:restaurant_id, :category_id], unique: true`
 
+
+## `Orders`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `restaurant_id`      | integer   | not null, indexed, foreign key |
+| `user_id`            | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+| `items`              | array     | not null                       |
+
++ `category_id` references `categories`  
++ `restaurant_id` references `restaurants`
++ `user_id` references `users`
++ index on `[:restaurant_id, :category_id, :user_id], unique: true`
