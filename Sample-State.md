@@ -36,8 +36,7 @@
         restaurant_id: 4,
         user_id: 3,
         items: ["Chicken Meifun", "Chicken Broccoli", "Chicken Chowmein", "Cow Tongue"],
-      }
-    }
+      
   },
    restaurants: {
       11: {
