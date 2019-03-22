@@ -51,8 +51,8 @@
         id: 12,
         name: "Dirt",
         description: "all-vegan tasting menu restaurant",
-        address: "45 Cornwall St., New York, NY 10002",,
-        phone: "665-554-6670,
+        address: "45 Cornwall St., New York, NY 10002",
+        phone: "665-554-6670"
   },
    food_items: {
       11: {
