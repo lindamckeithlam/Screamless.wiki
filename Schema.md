@@ -4,9 +4,10 @@
 | column name       | data type | details                   |
 |:------------------|:---------:|:--------------------------|
 | `id`              | integer   | not null, primary key     |
+| `last_name`       | string    | not null                  |
 | `first_name`      | string    | not null                  |
-| `location`        | string    | not null                  |
-| `email`           | string    | not null, indexed, unique |         
+| `lng`             | float     | not null                  | 
+| `lat`             | float     | not null                  |        
 | `password_digest` | string    | not null                  |
 | `phone`           | string    | not null                  |
 | `session_token`   | string    | not null, indexed, unique |
@@ -33,19 +34,6 @@
 + index on `user_id`
 
 
-## `Ratings`
-| column name          | data type | details                        |
-|:---------------------|:---------:|:-------------------------------|
-| `id`                 | integer   | not null, primary key          |
-| `restaurant_id`      | integer   | not null, foreign key          |
-| `reviewer_id`        | integer   | not null, indexed, foreign key |
-| `created_at`         | datetime  | not null                       |
-| `updated_at`         | datetime  | not null                       |
-
-+ `reviewer_id` references `users`
-+ index on `reviewer_id`
-
-
 ## `Reviews`
 | column name          | data type | details                        |
 |:---------------------|:---------:|:-------------------------------|
@@ -55,6 +43,7 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 | `body`               | text      |                                |
+| `rating`             | integer   | not null                       |
 
 
 
@@ -91,4 +80,21 @@
 + `restaurant_id` references `restaurants`
 + index on `[:restaurant_id, :user_id], unique: true`
 + index on `:user_id, unique: true`
+
+
+
+## `Food Items`
+| column name          | data type | details                        |
+|:---------------------|:---------:|:-------------------------------|
+| `id`                 | integer   | not null, primary key          |
+| `restaurant_id`      | integer   | not null, indexed, foreign key |
+| `category_id`        | integer   | not null, indexed, foreign key |
+| `created_at`         | datetime  | not null                       |
+| `updated_at`         | datetime  | not null                       |
+| `description`        | text      | not null                       |
+| `price`              | string    | not null                       |
+
++ `category_id` references `categories`  
++ `restaurant_id` references `restaurants`
++ index on `[:restaurant_id, :category_id], unique: true`
 
