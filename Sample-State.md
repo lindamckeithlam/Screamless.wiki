@@ -53,8 +53,6 @@
         description: "all-vegan tasting menu restaurant",
         address: "45 Cornwall St., New York, NY 10002",,
         phone: "665-554-6670,
-      }
-    }
   },
    food_items: {
       11: {
@@ -71,8 +69,6 @@
         restaurant_id: 2,
         description: "Gluten-free pasta",
         price: 21
-      }
-    }
   },
   reviews: {
       20: {
@@ -88,8 +84,6 @@
         rating: 4,
         restaurant_id: 3,
         reviewer_id: 5
-      }
-    }
   },
   ui: {
     loading: true/false
