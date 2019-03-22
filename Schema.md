@@ -46,7 +46,7 @@
 
 
 + `reviewer_id` references `users`
-+ index on `reviewer_id`
++ `index` on `reviewer_id`
   
 ## `Categories`
 | column name       | data type | details                        |
@@ -72,8 +72,8 @@
 
 + `user_id` references `users`  
 + `restaurant_id` references `restaurants`
-+ index on `[:restaurant_id, :user_id], unique: true`
-+ index on `:user_id, unique: true`
++ `index` on `[:restaurant_id, :user_id], unique: true`
++ `index` on `:user_id, unique: true`
 
 
 
@@ -90,7 +90,7 @@
 
 + `category_id` references `categories`  
 + `restaurant_id` references `restaurants`
-+ index on `[:restaurant_id, :category_id], unique: true`
++ `index` on `[:restaurant_id, :category_id], unique: true`
 
 
 ## `Orders`
@@ -106,4 +106,4 @@
 + `category_id` references `categories`  
 + `restaurant_id` references `restaurants`
 + `user_id` references `users`
-+ index on `[:restaurant_id, :category_id, :user_id], unique: true`
++ `index` on `[:restaurant_id, :category_id, :user_id], unique: true`
