@@ -86,7 +86,7 @@
 | `created_at`         | datetime  | not null                       |
 | `updated_at`         | datetime  | not null                       |
 | `description`        | text      | not null                       |
-| `price`              | string    | not null                       |
+| `price`              | integer   | not null                       |
 
 + `category_id` references `categories`  
 + `restaurant_id` references `restaurants`
