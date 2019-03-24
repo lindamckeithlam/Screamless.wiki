@@ -7,7 +7,7 @@
 ## API Endpoints
 
 ### `users`
-+ `GET /api/users` - returns the user information such as favorite restaurants and past orders
++ `GET /api/users:id` - returns the user information such as favorite restaurants and past orders
 + `POST /api/users` - sign up
 
 ### `session`
