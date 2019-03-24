@@ -15,15 +15,16 @@ The following routes, defined in `App`, will render components between `NavBar` 
 + `/signup`
   + `SessionForm`
 + `/feed`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
+  + `RestaurantIndex`
+    + `RestaurantIndexItem`
 + `/users/:userId`
   + `ProfileComponent`
-  + `ChirpIndex`
-    + `ChirpIndexItem`
-+ `/chirps/new`
-  + `ChirpForm`
-+ `/chirps/:chirpId`
-  + `ChirpShow`
-+ `/chirps/:chirpId/edit`
-  + `ChirpForm`
+  + `OrderIndex`
+    + `OrderIndexItem`
+  + `RestaurantIndex`
++ `/orders/new`
+  + `OrderForm`
++ `/orders/:orderId`
+  + `OrderShow`
++ `/orders/index`
+  + `OrderIndex`
