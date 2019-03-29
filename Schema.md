@@ -24,7 +24,8 @@
 |--------------|-----------|--------------------------------|
 | `id`         | integer   | not null, primary key          |
 | `name`       | string    | not null, indexed              |
-| `description`| string    | not null                       |
+| `open_time`  | integer   |                                |
+| `close_time` | integer   |                                |
 | `created_at` | datetime  | not null                       |
 | `updated_at` | datetime  | not null                       |
 | `address`    | string    | not null                       |
